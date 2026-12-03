@@ -9,14 +9,14 @@ namespace ecs {
 
 /**
  * @brief Page record - data only. Speaks `rig.layout.page`.
- * @details Empty `unit` inherits `CProject::defaultUnit`. Margins / bleed /
- * slug are face insets on the local AABB (CSS XY order + optional Z min/max),
- * same cuboid as `rig.spatial.anchor`. Margins inset inward; bleed/slug
- * outward. `name` is editor-only; the document names the entity with
- * `rig.meta.named`.
+ * @details Empty `unit` inherits the root `rig.spatial.frame.unit` (or host
+ * session `CProject::defaultUnit`). Margins / bleed / slug are face insets on
+ * the local AABB (CSS XY order + optional Z min/max), same cuboid as
+ * `rig.spatial.anchor`. Margins inset inward; bleed/slug outward. `name` is
+ * editor-only; the document names the entity with `rig.meta.named`.
  *
- * Local origin is sibling `CAnchor` (`rig.spatial.anchor`) - the page schema
- * does not carry an anchor field. Absent anchor = top-left / min Z.
+ * Local origin is sibling `CAnchor` (`rig.spatial.anchor`), which is required
+ * on the wire whenever `rig.layout.page` is emitted.
  */
 struct CPage {
 	std::string name = "Page";

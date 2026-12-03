@@ -11,7 +11,10 @@ namespace ecs {
  * @brief Document envelope fields. Data only.
  * @details Lives on the entity `project::bindDocument` names for this registry.
  * Save writes these fields into the file's `document` object.
- * `colorSpace` speaks `document.colorSpace` (default `srgb`).
+ * `colorSpace` speaks `document.colorSpace` (empty = untagged; hosts that must
+ * convert untagged RGB treat it as `srgb`). `defaultUnit` is a host session
+ * unit (not written to `document.defaultUnit` on the wire; scene units travel
+ * on the root `rig.spatial.frame`).
  * `pdfX` / `outputCondition` / `trapped` / `outputProfile` drive PDF/X emit.
  * `untaggedRgbProfile` / `renderingIntent` are portable colour-conversion policy
  * (Rig document fields); `outputProfile` stays a host ICC path.
@@ -27,8 +30,8 @@ struct CProject {
 	int formatMajor = 1;
 	int formatMinor = 1;
 	int activePageIndex = 0;
-	std::string defaultUnit = "px";	 // px | mm | in
-	std::string colorSpace = "srgb"; ///< Speaks document.colorSpace; rgba/rgb meaning
+	std::string defaultUnit = "px"; ///< Host session unit (mirrored on root CSpatialFrame)
+	std::string colorSpace;			///< Speaks document.colorSpace; empty = untagged
 	std::string language; ///< Speaks document.language (BCP 47, e.g. en-GB); empty = host default
 	std::string pdfX;	  ///< e.g. PDF/X-4; empty = not PDF/X
 	std::string outputCondition; ///< OutputConditionIdentifier (FOGRA39, ...)
