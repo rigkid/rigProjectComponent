@@ -3,6 +3,7 @@
 #include "core/RigKitEngine.h"
 #include "core/pack/PackRegistry.h"
 #include "ecs/MEcs.h"
+#include "CDocumentAssets.h"
 #include "CPage.h"
 #include "CProject.h"
 
@@ -25,7 +26,8 @@ void rigProjectComponent::setup() {
 	if (auto* ecs = engine->getECSManager()) {
 		ecs->registerComponent<ecs::CProject>("Project", true);
 		ecs->registerComponent<ecs::CPage>("Page", true);
-		spdlog::info("[rigProjectComponent] registered CProject/CPage");
+		ecs->registerComponent<ecs::CDocumentAssets>("DocumentAssets", true);
+		spdlog::info("[rigProjectComponent] registered CProject/CPage/CDocumentAssets");
 	}
 }
 

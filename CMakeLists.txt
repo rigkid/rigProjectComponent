@@ -6,6 +6,7 @@ add_library(${PACK_NAME} STATIC
 	src/rigProjectComponent.h
 	src/CProject.h
 	src/CPage.h
+	src/CDocumentAssets.h
 	src/DocumentEnvelope.h
 	src/FaceInsets.h
 )
